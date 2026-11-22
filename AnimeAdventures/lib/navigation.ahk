@@ -90,6 +90,7 @@ goToPortal(){
             Sleep(2000)
             if (FindText(&X, &Y, 0, 0, 809, 627, 0, 0, useBtnPortals)){
                 CoordMode("Mouse", "Client")
+                Sleep(500)
                 BetterClick(x,y-30)
             }
         }
@@ -128,6 +129,7 @@ nextPortal(){
             ToolTip("")
             if (FindText(&X, &Y, 0, 0, 809, 627, 0, 0, selectPortal)){
                 CoordMode("Mouse", "Client")
+                Sleep(500)
                 BetterClick(x,y-30)
             }
         }
