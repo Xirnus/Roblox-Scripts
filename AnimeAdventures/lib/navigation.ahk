@@ -72,6 +72,9 @@ goToStory(){
 }
 
 goToPortal(){
+    skipTierPortals:=[t8Portal, t9Portal, t12Portal]
+    X := 0
+    Y := 0
     portalName := MyGui["PortalName"].Value
     BetterClick(40, 300)
     Sleep(500)
@@ -80,10 +83,17 @@ goToPortal(){
     BetterClick(513, 183)
     Sleep(500)
     Send(portalName)
-    Sleep(500)
-    BetterClick(217, 288)
-    Sleep(500)
-    BetterClick(325, 377)
+    Sleep(1000)
+    for (portal in skipTierPortals){
+        if (!FindText(&X, &Y, 0, 0, 809, 627, 0, 0, portal)){
+            BetterClick(x,y)
+            Sleep(2000)
+            if (FindText(&X, &Y, 0, 0, 809, 627, 0, 0, useBtnPortals)){
+                CoordMode("Mouse", "Client")
+                BetterClick(x,y-30)
+            }
+        }
+    }
     Sleep(500)
     BetterClick(250, 355)
     Sleep(500)
@@ -92,6 +102,9 @@ goToPortal(){
 }
 
 nextPortal(){
+    skipTierPortals:=[t8Portal, t9Portal, t12Portal]
+    X := 0
+    Y := 0
     portalName := MyGui["PortalName"].Value
     BetterClick(323, 399)
     Loop 5{
@@ -105,10 +118,20 @@ nextPortal(){
     BetterClick(470, 186)
     Sleep(500)
     Send(portalName)
-    Sleep(500)
-    BetterClick(217, 288)
-    Sleep(500)
-    BetterClick(325, 409)
+    Sleep(2000)
+    for (portal in skipTierPortals){
+        if (!FindText(&X, &Y, 0, 0, 809, 627, 0, 0, portal)){
+            ToolTip("Portal Found")
+            CoordMode("Mouse", "Client")
+            BetterClick(x,y)
+            Sleep(2000)
+            ToolTip("")
+            if (FindText(&X, &Y, 0, 0, 809, 627, 0, 0, selectPortal)){
+                CoordMode("Mouse", "Client")
+                BetterClick(x,y-30)
+            }
+        }
+    }
 }
 findMatch(){
     while true{

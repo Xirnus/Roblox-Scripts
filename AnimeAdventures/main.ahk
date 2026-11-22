@@ -52,7 +52,7 @@ F8::{
 }
 
 F6::{
-upgUnits()
+nextPortal()
 }
 
 F5::{
