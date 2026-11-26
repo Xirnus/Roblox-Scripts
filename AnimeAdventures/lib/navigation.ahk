@@ -10,6 +10,11 @@ goToEvent(){
         ToolTip("Lobby Not found", 100, 100)
         Sleep(500)
     }
+
+    if checkImage(xButtonMatchMaking){
+        Sleep(500)
+        BetterClick(585, 190)
+    }
     while true{
         Sleep(1000)
         BetterClick(767, 475)

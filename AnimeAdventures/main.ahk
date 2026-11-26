@@ -52,7 +52,10 @@ F8::{
 }
 
 F6::{
-nextPortal()
+    if checkImage(xButtonMatchMaking){
+        Sleep(500)
+        BetterClick(585, 190)
+    }
 }
 
 F5::{
