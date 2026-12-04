@@ -23,6 +23,7 @@ unitPlacements(){
         Sleep(1000)
         BetterClick(358, 107)
     }
+    Sleep(45000)
     while True{
         if (!checkImage(voteStart)){
             Sleep(1000)
